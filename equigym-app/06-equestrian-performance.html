@@ -99,12 +99,37 @@
     .hero-tagline { font-size: 1.1rem; color: var(--muted); line-height: 1.7; margin-bottom: 32px; max-width: 420px; }
     .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
     .hero-img-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
-    .hero-img { width: 100%; max-width: 420px; height: auto; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(61, 50, 41, 0.15)); }
+    .hero-img { width: 100%; max-width: 420px; height: auto; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(61, 50, 41, 0.15)); mix-blend-mode: multiply; }
     .hero-img-accent { position: absolute; bottom: -20px; right: -20px; width: 120px; height: 120px; background: var(--sage-light); border-radius: 50%; z-index: -1; animation: float-blob 8s ease-in-out infinite; }
     .hero-img-accent-2 { position: absolute; top: -10px; left: -10px; width: 80px; height: 80px; background: var(--terracotta-light); border-radius: 50%; z-index: -1; animation: float-blob 10s ease-in-out infinite; animation-delay: -3s; }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 40px; }
       .hero-img-wrap { order: -1; max-width: 320px; margin-inline: auto; }
+    }
+
+    /* ── STATS BAR ── */
+    .stats { padding: 60px 0; position: relative; z-index: 1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    .stat-item { position: relative; }
+    .stat-item:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 10%; height: 80%; width: 1px; background: var(--border); }
+    .stat-number { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); color: var(--sage); line-height: 1.2; }
+    .stat-label { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; }
+      .stat-item:nth-child(2)::after { display: none; }
+    }
+
+    /* ── HAMBURGER MENU ── */
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; z-index: 101; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--earth); margin: 5px 0; transition: all 0.3s var(--ease); border-radius: 2px; }
+    .nav-toggle.is-open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.is-open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+      .nav-links { position: fixed; top: 0; right: 0; width: 280px; height: 100vh; background: var(--cream); flex-direction: column; justify-content: center; align-items: center; gap: 32px; transform: translateX(100%); transition: transform 0.4s var(--ease); box-shadow: -8px 0 30px rgba(0,0,0,0.08); display: flex; }
+      .nav-links.is-open { transform: translateX(0); }
+      .nav-links a { font-size: 1.1rem; }
     }
 
     /* ── FEATURES ── */
@@ -151,6 +176,46 @@
       .testimonial-photo { margin-inline: auto; }
     }
 
+    /* ── FEATURE ICON MICRO-INTERACTIONS ── */
+    .feature-card:hover .feature-icon { transform: scale(1.1) rotate(5deg); }
+    .feature-icon { transition: transform 0.4s var(--ease); }
+    .feature-card:hover .feature-icon svg { animation: icon-pulse 0.6s ease-in-out; }
+    @keyframes icon-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+    /* ── PRICING ── */
+    .pricing { padding: 120px 0; position: relative; }
+    .pricing-header { text-align: center; margin-bottom: 60px; }
+    .pricing-header .section-desc { margin-inline: auto; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 960px; margin-inline: auto; }
+    .pricing-card { background: var(--cream); border: 1.5px solid var(--border); border-radius: 24px; padding: 40px 30px; text-align: center; transition: all 0.4s var(--ease); position: relative; }
+    .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(61,50,41,0.08); }
+    .pricing-card.is-popular { border-color: var(--sage); background: var(--white); }
+    .pricing-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--sage); color: #fff; padding: 4px 18px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+    .pricing-name { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 8px; }
+    .pricing-price { font-family: var(--font-display); font-size: 2.8rem; color: var(--sage); line-height: 1.2; }
+    .pricing-price span { font-family: var(--font-body); font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .pricing-desc { font-size: 0.9rem; color: var(--muted); margin: 12px 0 24px; }
+    .pricing-features { list-style: none; text-align: left; margin-bottom: 32px; }
+    .pricing-features li { font-size: 0.9rem; color: var(--earth-soft); padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .pricing-features li::before { content: ''; display: inline-block; width: 18px; height: 18px; background: var(--sage-light); border-radius: 50%; flex-shrink: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237C9A6E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 10px; }
+    .pricing-card .btn { width: 100%; justify-content: center; }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; } }
+
+    /* ── TESTIMONIALS GRID ── */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; max-width: 900px; margin-inline: auto; position: relative; z-index: 1; }
+    .testimonial-card { display: flex; gap: 20px; align-items: flex-start; }
+    .testimonial-card .testimonial-photo { width: 64px; height: 64px; flex-shrink: 0; }
+    .testimonial-card blockquote { font-family: var(--font-display); font-size: 1.1rem; font-style: italic; line-height: 1.6; margin-bottom: 12px; color: var(--earth); }
+    .testimonial-stars { color: var(--terracotta); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 8px; }
+    @media (max-width: 768px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 2; animation: scroll-bounce 2s ease-in-out infinite; }
+    .scroll-indicator svg { stroke: var(--muted); opacity: 0.5; }
+    @keyframes scroll-bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
     /* ── CTA ── */
     .cta-section { padding: 120px 0; text-align: center; position: relative; overflow: hidden; }
     .cta-blob { position: absolute; width: 400px; height: 400px; background: var(--sage-light); top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: var(--radius-blob); animation: morph 10s ease-in-out infinite; pointer-events: none; }
@@ -176,9 +241,13 @@
   <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="container">
       <a href="#" class="nav-logo" aria-label="Equestrian Performance Group">Equestrian<span>.</span>Performance</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <ul class="nav-links">
         <li><a href="#features">Features</a></li>
         <li><a href="#how">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
         <li><a href="#testimonial">Testimonials</a></li>
         <li><a href="#cta" class="nav-cta">Start Your Journey</a></li>
       </ul>
@@ -209,6 +278,33 @@
             <img class="hero-img" src="horse-logo.png" alt="Equestrian Performance Group logo — Horse in suit with rosette" loading="eager" fetchpriority="high">
             <div class="hero-img-accent" aria-hidden="true"></div>
             <div class="hero-img-accent-2" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="stats" aria-label="Key statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal">
+            <div class="stat-number">2,500+</div>
+            <div class="stat-label">Active riders</div>
+          </div>
+          <div class="stat-item reveal reveal-d1">
+            <div class="stat-number">14</div>
+            <div class="stat-label">Countries</div>
+          </div>
+          <div class="stat-item reveal reveal-d2">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Satisfaction rate</div>
+          </div>
+          <div class="stat-item reveal reveal-d3">
+            <div class="stat-number">3x</div>
+            <div class="stat-label">Faster improvement</div>
           </div>
         </div>
       </div>
@@ -278,17 +374,87 @@
       </div>
     </section>
 
-    <!-- TESTIMONIAL -->
-    <section class="testimonial" id="testimonial" aria-label="Testimonial">
+    <!-- TESTIMONIALS -->
+    <section class="testimonial" id="testimonial" aria-label="Testimonials">
       <div class="container">
-        <div class="testimonial-inner reveal">
-          <img class="testimonial-photo" src="https://images.unsplash.com/photo-1596003903685-c4ee19f24e2d?w=400&q=80" alt="Rider with her horse" loading="lazy">
-          <div>
-            <blockquote>Since using the Precision Horse App, my horse has gained remarkable suppleness and balance. We placed first at our regional championship within three months.</blockquote>
-            <div class="testimonial-author">
-              <h4>Camille Laurent</h4>
-              <p>Dressage rider — Normandy, France</p>
+        <div class="features-header" style="margin-bottom: 48px;">
+          <p class="section-label reveal">Testimonials</p>
+          <h2 class="section-title reveal reveal-d1">Trusted by riders across Europe</h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal">
+            <img class="testimonial-photo" src="https://images.unsplash.com/photo-1596003903685-c4ee19f24e2d?w=400&q=80" alt="Camille Laurent with her horse" loading="lazy">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>Since using the app, my horse has gained remarkable suppleness and balance. We placed first at our regional championship within three months.</blockquote>
+              <div class="testimonial-author">
+                <h4>Camille Laurent</h4>
+                <p>Dressage rider — Normandy, France</p>
+              </div>
             </div>
+          </div>
+          <div class="testimonial-card reveal reveal-d1">
+            <img class="testimonial-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Marcus Eriksson" loading="lazy">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>The data insights changed how I approach training completely. I can now track every session and see real, measurable progress week after week.</blockquote>
+              <div class="testimonial-author">
+                <h4>Marcus Eriksson</h4>
+                <p>Show jumping — Stockholm, Sweden</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="pricing-header">
+          <p class="section-label reveal">Pricing</p>
+          <h2 class="section-title reveal reveal-d1" id="pricing-title">Plans that grow with you</h2>
+          <p class="section-desc reveal reveal-d2">Start free, upgrade when you're ready. No hidden fees.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="pricing-card reveal">
+            <div class="pricing-name">Starter</div>
+            <div class="pricing-price">Free</div>
+            <p class="pricing-desc">Perfect to get started</p>
+            <ul class="pricing-features">
+              <li>1 horse profile</li>
+              <li>Basic timing & tracking</li>
+              <li>Weekly progress summary</li>
+              <li>Community access</li>
+            </ul>
+            <a href="#" class="btn btn-ghost">Get Started</a>
+          </div>
+          <div class="pricing-card is-popular reveal reveal-d1">
+            <div class="pricing-badge">Most Popular</div>
+            <div class="pricing-name">Pro</div>
+            <div class="pricing-price">19€ <span>/month</span></div>
+            <p class="pricing-desc">For serious riders</p>
+            <ul class="pricing-features">
+              <li>Up to 5 horse profiles</li>
+              <li>Advanced data insights</li>
+              <li>Custom training routines</li>
+              <li>Coach sharing & export</li>
+              <li>Priority support</li>
+            </ul>
+            <a href="#" class="btn btn-primary">Start Free Trial</a>
+          </div>
+          <div class="pricing-card reveal reveal-d2">
+            <div class="pricing-name">Club</div>
+            <div class="pricing-price">49€ <span>/month</span></div>
+            <p class="pricing-desc">For stables & teams</p>
+            <ul class="pricing-features">
+              <li>Unlimited horse profiles</li>
+              <li>Multi-rider management</li>
+              <li>Team analytics dashboard</li>
+              <li>API access</li>
+              <li>Dedicated account manager</li>
+            </ul>
+            <a href="#" class="btn btn-ghost">Contact Sales</a>
           </div>
         </div>
       </div>
@@ -321,23 +487,43 @@
         <li><a href="#">Privacy Policy</a></li>
         <li><a href="#">Contact</a></li>
       </ul>
-      <p class="footer-copy">&copy; 2024 Equestrian Performance Group. All rights reserved.</p>
+      <p class="footer-copy">&copy; 2025 Equestrian Performance Group. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
     (function () {
       'use strict';
+
+      /* Scroll reveal */
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
-        return;
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
       }
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+
+      /* Hamburger menu */
+      var toggle = document.querySelector('.nav-toggle');
+      var navLinks = document.querySelector('.nav-links');
+      if (toggle && navLinks) {
+        toggle.addEventListener('click', function () {
+          var isOpen = navLinks.classList.toggle('is-open');
+          toggle.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', isOpen);
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+        navLinks.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navLinks.classList.remove('is-open');
+            toggle.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
     })();
   </script>
 
