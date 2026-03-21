@@ -6,291 +6,340 @@
   <title>Equestrian Performance Group — Precision Horse App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cream: #F5F0E8;
-      --cream-dark: #EDE7DA;
-      --black: #1A1A1A;
-      --black-soft: #2C2C2C;
-      --gold: #C5A55A;
-      --gold-dark: #A8893D;
-      --burgundy: #6B1D2A;
-      --burgundy-light: #8B2D3A;
+      --cream: #FFF8F0;
+      --beige: #F5EDE3;
+      --sage: #7C9A6E;
+      --sage-dark: #5E7D52;
+      --sage-light: rgba(124, 154, 110, 0.12);
+      --terracotta: #C17849;
+      --terracotta-light: rgba(193, 120, 73, 0.1);
+      --earth: #3D3229;
+      --earth-soft: #5A4E43;
+      --muted: #8A7F74;
+      --border: #E5DDD3;
       --white: #FFFFFF;
-      --muted: #7A756B;
-      --border: #D8D0C4;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body: 'Inter', system-ui, sans-serif;
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body: 'Outfit', system-ui, sans-serif;
+      --max-width: 1160px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-blob: 30% 70% 70% 30% / 30% 30% 70% 70%;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-    body { font-family: var(--font-body); color: var(--black); background: var(--cream); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    body { font-family: var(--font-body); color: var(--earth); background: var(--cream); line-height: 1.7; overflow-x: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.35s; }
+
+    .container { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: 24px; }
+    .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); margin-bottom: 10px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 16px; }
+    .section-desc { font-size: 1.05rem; color: var(--muted); max-width: 500px; line-height: 1.75; }
+
+    .skip-link { position: fixed; top: -100%; left: 16px; z-index: 200; background: var(--sage); color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 600; transition: top 0.2s; }
+    .skip-link:focus { top: 16px; }
 
     /* ── NAV ── */
-    .nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(245, 240, 232, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 40px;
-      height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255, 248, 240, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 16px 0; }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--font-display); font-size: 1.4rem; color: var(--earth); }
+    .nav-logo span { color: var(--terracotta); }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--muted); transition: color 0.3s; }
+    .nav-links a:hover { color: var(--earth); }
+    .nav-cta { background: var(--sage); color: #fff; padding: 10px 22px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; transition: background 0.3s; }
+    .nav-cta:hover { background: var(--sage-dark); }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    /* ── BUTTONS ── */
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-weight: 600; border: none; cursor: pointer; transition: all 0.3s var(--ease); text-decoration: none; }
+    .btn:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+    .btn-primary { background: var(--sage); color: #fff; padding: 16px 34px; font-size: 1rem; border-radius: 50px; }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--earth); padding: 16px 34px; font-size: 1rem; border: 1.5px solid var(--border); border-radius: 50px; }
+    .btn-ghost:hover { border-color: var(--earth-soft); }
+
+    /* ── BLOBS ── */
+    @keyframes float-blob {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(15px, -20px) rotate(5deg); }
+      66% { transform: translate(-10px, 10px) rotate(-3deg); }
     }
-    .nav-logo { display: flex; align-items: center; gap: 12px; }
-    .nav-logo-icon {
-      width: 36px; height: 36px;
+    @keyframes morph {
+      0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      25% { border-radius: 58% 42% 45% 55% / 55% 60% 40% 45%; }
+      50% { border-radius: 50% 50% 33% 67% / 60% 40% 55% 45%; }
+      75% { border-radius: 40% 60% 55% 45% / 35% 65% 50% 50%; }
     }
-    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .nav-logo-title { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-    .nav-logo-sub { font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
-    .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--black-soft); transition: color 0.3s; }
-    .nav-links a:hover { color: var(--gold-dark); }
-    .nav-cta {
-      font-family: var(--font-display); font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.04em; text-transform: uppercase;
-      border: 1.5px solid var(--black); padding: 10px 22px;
-      transition: all 0.3s; cursor: pointer; background: none;
-    }
-    .nav-cta:hover { background: var(--black); color: var(--cream); }
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .nav { padding: 0 20px; }
-    }
+    .blob { position: absolute; border-radius: var(--radius-blob); pointer-events: none; animation: float-blob 12s ease-in-out infinite, morph 10s ease-in-out infinite; }
 
     /* ── HERO ── */
-    .hero {
-      flex: 1;
-      padding-top: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      min-height: calc(100vh - 64px);
-      overflow: hidden;
-    }
-    .hero-inner {
-      width: 100%;
-      max-width: 1200px;
-      margin-inline: auto;
-      padding: 60px 40px 40px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: end;
-      position: relative;
-    }
-    .hero-text { z-index: 2; padding-bottom: 60px; }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      max-width: 500px;
-    }
-    .hero-sub {
-      font-size: 0.88rem;
-      line-height: 1.7;
-      color: var(--muted);
-      max-width: 400px;
-      margin-bottom: 28px;
-    }
-    .hero-badges { display: flex; gap: 12px; }
-    .app-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--black); color: var(--white);
-      padding: 10px 18px; border-radius: 8px;
-      font-size: 0.72rem; font-weight: 500;
-      transition: transform 0.3s;
-    }
-    .app-badge:hover { transform: translateY(-2px); }
-    .app-badge-small { font-size: 0.55rem; opacity: 0.7; display: block; line-height: 1; }
-    .app-badge-big { font-size: 0.85rem; font-weight: 600; display: block; line-height: 1.2; }
-    .app-badge svg { width: 20px; height: 20px; fill: white; }
-
-    /* Horse illustration */
-    .hero-illustration {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 1;
-    }
-    .horse-svg {
-      width: 100%;
-      max-width: 480px;
-      height: auto;
-    }
-
+    .hero { padding-top: 120px; padding-bottom: 100px; position: relative; overflow: hidden; }
+    .hero-blobs { position: absolute; inset: 0; z-index: 0; }
+    .hero-blob-1 { width: 350px; height: 350px; background: var(--sage-light); top: -50px; right: -80px; animation-delay: 0s; }
+    .hero-blob-2 { width: 250px; height: 250px; background: var(--terracotta-light); bottom: -40px; left: -60px; animation-delay: -4s; }
+    .hero-blob-3 { width: 180px; height: 180px; background: rgba(124,154,110,0.08); top: 40%; left: 30%; animation-delay: -7s; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 20px; }
+    .hero h1 em { color: var(--terracotta); font-style: italic; }
+    .hero-tagline { font-size: 1.1rem; color: var(--muted); line-height: 1.7; margin-bottom: 32px; max-width: 420px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-img-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+    .hero-img { width: 100%; max-width: 420px; height: auto; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(61, 50, 41, 0.15)); }
+    .hero-img-accent { position: absolute; bottom: -20px; right: -20px; width: 120px; height: 120px; background: var(--sage-light); border-radius: 50%; z-index: -1; animation: float-blob 8s ease-in-out infinite; }
+    .hero-img-accent-2 { position: absolute; top: -10px; left: -10px; width: 80px; height: 80px; background: var(--terracotta-light); border-radius: 50%; z-index: -1; animation: float-blob 10s ease-in-out infinite; animation-delay: -3s; }
     @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; padding: 40px 20px; }
-      .hero-text { padding-bottom: 20px; }
-      .hero h1 { margin-inline: auto; }
-      .hero-sub { margin-inline: auto; }
-      .hero-badges { justify-content: center; }
-      .hero-illustration { max-width: 320px; margin-inline: auto; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-img-wrap { order: -1; max-width: 320px; margin-inline: auto; }
     }
 
-    /* ── FEATURES STRIP ── */
-    .features {
-      position: relative; z-index: 10;
-      background: var(--cream);
-      padding: 0 40px 40px;
+    /* ── FEATURES ── */
+    .features { padding: 120px 0; background: var(--beige); position: relative; overflow: hidden; }
+    .features::before { content: ''; position: absolute; top: -80px; right: -100px; width: 300px; height: 300px; background: var(--sage-light); border-radius: var(--radius-blob); animation: float-blob 14s ease-in-out infinite; pointer-events: none; }
+    .features-header { text-align: center; margin-bottom: 60px; position: relative; z-index: 1; }
+    .features-header .section-desc { margin-inline: auto; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; z-index: 1; }
+    .feature-card { background: var(--cream); border: 1px solid var(--border); border-radius: 24px; padding: 40px 30px; transition: all 0.4s var(--ease); }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(61,50,41,0.08); }
+    .feature-icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .feature-icon--sage { background: var(--sage-light); }
+    .feature-icon--terra { background: var(--terracotta-light); }
+    .feature-card h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 12px; }
+    .feature-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+    @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; } }
+
+    /* ── HOW IT WORKS ── */
+    .how { padding: 120px 0; position: relative; }
+    .how-header { text-align: center; margin-bottom: 80px; }
+    .how-header .section-desc { margin-inline: auto; }
+    .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .step { text-align: center; position: relative; }
+    .step-circle { width: 80px; height: 80px; border-radius: 50%; background: var(--beige); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-family: var(--font-display); font-size: 1.5rem; color: var(--terracotta); transition: all 0.3s var(--ease); }
+    .step:hover .step-circle { background: var(--sage-light); border-color: var(--sage); transform: scale(1.08); }
+    .step h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 10px; }
+    .step p { font-size: 0.95rem; color: var(--muted); max-width: 260px; margin-inline: auto; line-height: 1.7; }
+    .step-arrow { display: none; }
+    @media (min-width: 901px) {
+      .step-arrow { display: block; position: absolute; top: 40px; right: -28px; color: var(--border); font-size: 1.5rem; }
     }
-    .features-grid {
-      max-width: 1200px;
-      margin-inline: auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      background: var(--white);
+    @media (max-width: 900px) { .steps-row { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; gap: 48px; } }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial { padding: 120px 0; background: var(--beige); position: relative; overflow: hidden; }
+    .testimonial::after { content: ''; position: absolute; bottom: -60px; left: -80px; width: 220px; height: 220px; background: var(--terracotta-light); border-radius: var(--radius-blob); animation: float-blob 10s ease-in-out infinite; pointer-events: none; }
+    .testimonial-inner { display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: center; max-width: 800px; margin-inline: auto; position: relative; z-index: 1; }
+    .testimonial-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--cream); box-shadow: 0 8px 24px rgba(61,50,41,0.1); }
+    .testimonial blockquote { font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-style: italic; line-height: 1.6; margin-bottom: 20px; color: var(--earth); }
+    .testimonial-author h4 { font-weight: 600; font-size: 1rem; }
+    .testimonial-author p { font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 640px) {
+      .testimonial-inner { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .testimonial-photo { margin-inline: auto; }
     }
-    .feature-card {
-      padding: 36px 32px;
-      border-right: 1px solid var(--border);
-      transition: background 0.3s;
-    }
-    .feature-card:last-child { border-right: none; }
-    .feature-card:hover { background: var(--cream); }
-    .feature-icon {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      background: var(--cream);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 16px;
-    }
-    .feature-icon svg { width: 20px; height: 20px; stroke: var(--black); fill: none; stroke-width: 1.5; }
-    .feature-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 8px;
-    }
-    .feature-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
-    @media (max-width: 768px) {
-      .features { padding: 0 20px 20px; }
-      .features-grid { grid-template-columns: 1fr; }
-      .feature-card { border-right: none; border-bottom: 1px solid var(--border); }
-      .feature-card:last-child { border-bottom: none; }
-    }
+
+    /* ── CTA ── */
+    .cta-section { padding: 120px 0; text-align: center; position: relative; overflow: hidden; }
+    .cta-blob { position: absolute; width: 400px; height: 400px; background: var(--sage-light); top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: var(--radius-blob); animation: morph 10s ease-in-out infinite; pointer-events: none; }
+    .cta-content { position: relative; z-index: 1; }
+    .cta-content .section-title { margin-bottom: 16px; }
+    .cta-content .section-desc { margin-inline: auto; margin-bottom: 32px; }
 
     /* ── FOOTER ── */
-    .footer {
-      padding: 20px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { transition: color 0.3s; }
-    .footer-links a:hover { color: var(--black); }
-    @media (max-width: 768px) { .footer { padding: 16px 20px; flex-direction: column; text-align: center; } }
+    .footer { padding: 48px 0; border-top: 1px solid var(--border); }
+    .footer .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-logo { font-family: var(--font-display); font-size: 1.2rem; }
+    .footer-logo span { color: var(--terracotta); }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { font-size: 0.85rem; color: var(--muted); transition: color 0.3s; }
+    .footer-links a:hover { color: var(--earth); }
+    .footer-copy { width: 100%; text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
   <nav class="nav" role="navigation" aria-label="Main navigation">
-    <div class="nav-logo">
-      <!-- Small horse head icon -->
-      <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 3C16 3 14.5 4.5 13 6C11.5 7.5 10 9 9 11C8 13 7.5 15 8 17C8.5 19 9.5 20.5 11 22C12 23 13 23.5 14 24L14.5 28C14.6 29 15.5 30 16.5 30H19.5C20.5 30 21.4 29 21.5 28L22 24C23 23.5 24 23 25 22C26.5 20.5 27.5 19 28 17C28.5 15 28 13 27 11C26 9 24.5 7.5 23 6C21.5 4.5 20 3 18 3Z" fill="#1A1A1A"/>
-        <path d="M14 12C14 12 15 11 16 12" stroke="white" stroke-width="1" stroke-linecap="round"/>
-        <path d="M15 16L14 18C14 18 15 19 18 19C21 19 22 18 22 18L21 16" stroke="white" stroke-width="0.8" stroke-linecap="round" fill="none"/>
-        <ellipse cx="15" cy="13.5" rx="1" ry="1.2" fill="white" opacity="0.9"/>
-      </svg>
-      <div class="nav-logo-text">
-        <span class="nav-logo-title">Equestrian Performance Group</span>
-        <span class="nav-logo-sub">Precision Horse App</span>
-      </div>
+    <div class="container">
+      <a href="#" class="nav-logo" aria-label="Equestrian Performance Group">Equestrian<span>.</span>Performance</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#testimonial">Testimonials</a></li>
+        <li><a href="#cta" class="nav-cta">Start Your Journey</a></li>
+      </ul>
     </div>
-    <ul class="nav-links">
-      <li><a href="#">Programs</a></li>
-      <li><a href="#">Coaching</a></li>
-      <li><a href="#">Features</a></li>
-      <li><a href="#">Our Story</a></li>
-      <li><a href="#">Download</a></li>
-    </ul>
-    <a href="#" class="nav-cta">Start Your Journey</a>
   </nav>
 
-  <main>
+  <main id="main">
+
     <!-- HERO -->
-    <section class="hero" aria-label="Hero">
-      <div class="hero-inner">
-        <div class="hero-text">
-          <h1>Unlock Your Equestrian Potential</h1>
-          <p class="hero-sub">Measure. Plan. Achieve. The first comprehensive training app designed for dedicated riders and horses. Track every second, every gait, and every improvement with data-driven precision. Created with European expertise.</p>
-          <div class="hero-badges">
-            <a href="#" class="app-badge" aria-label="Download on the App Store">
-              <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-              <div><span class="app-badge-small">Download on the</span><span class="app-badge-big">App Store</span></div>
-            </a>
-            <a href="#" class="app-badge" aria-label="Get it on Google Play">
-              <svg viewBox="0 0 24 24"><path d="M3 20.5v-17c0-.83.52-1.28 1-1.5l10 10-10 10c-.48-.22-1-.67-1-1.5zm15.54-7.58L5.71 3.84l10.21 10.21-2.38 2.38zm1.85 1.07l-3.16 1.8L14.62 13l2.61-2.61 3.16 1.8c.56.32.56 1.12 0 1.8zm-17.68 7.17L13.5 10.37 3.71 20.16z"/></svg>
-              <div><span class="app-badge-small">Get it on</span><span class="app-badge-big">Google Play</span></div>
-            </a>
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-blobs" aria-hidden="true">
+        <div class="blob hero-blob-1"></div>
+        <div class="blob hero-blob-2"></div>
+        <div class="blob hero-blob-3"></div>
+      </div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="section-label reveal">Precision Horse App</p>
+            <h1 class="reveal reveal-d1">Unlock Your Equestrian <em>Potential</em></h1>
+            <p class="hero-tagline reveal reveal-d2">Measure. Plan. Achieve. The first comprehensive training app designed for dedicated riders and horses. Track every second, every gait, and every improvement with data-driven precision.</p>
+            <div class="hero-actions reveal reveal-d3">
+              <a href="#cta" class="btn btn-primary">Start Your Journey</a>
+              <a href="#features" class="btn btn-ghost">Discover</a>
+            </div>
           </div>
-        </div>
-
-        <div class="hero-illustration">
-          <img class="horse-svg" src="horse-logo.png" alt="Equestrian Performance Group - Horse in suit with rosette">
+          <div class="hero-img-wrap reveal reveal-d2">
+            <img class="hero-img" src="horse-logo.png" alt="Equestrian Performance Group logo — Horse in suit with rosette" loading="eager" fetchpriority="high">
+            <div class="hero-img-accent" aria-hidden="true"></div>
+            <div class="hero-img-accent-2" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FEATURES STRIP -->
-    <section class="features" aria-label="Key features">
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h3>Precision Timing</h3>
-          <p>Track workouts and gaits down to the millisecond.</p>
+    <!-- FEATURES -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="features-header">
+          <p class="section-label reveal">Features</p>
+          <h2 class="section-title reveal reveal-d1" id="features-title">Everything for peak performance</h2>
+          <p class="section-desc reveal reveal-d2">A data-driven, intelligent approach to equestrian training.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/><path d="M3 12h4l3 9 4-18 3 9h4"/></svg>
-          </div>
-          <h3>Data Insights</h3>
-          <p>Analyze progress and identify areas for improvement.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <h3>Custom Routines</h3>
-          <p>Personalized plans tailored to your discipline.</p>
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon feature-icon--sage" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C9A6E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Precision Timing</h3>
+            <p>Track workouts and gaits down to the millisecond. Every stride, every transition, captured with European precision.</p>
+          </article>
+          <article class="feature-card reveal reveal-d1">
+            <div class="feature-icon feature-icon--terra" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C17849" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Data Insights</h3>
+            <p>Analyze progress and identify areas for improvement. Visualize trends and make informed decisions for your training.</p>
+          </article>
+          <article class="feature-card reveal reveal-d2">
+            <div class="feature-icon feature-icon--sage" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C9A6E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>Custom Routines</h3>
+            <p>Personalized plans tailored to your discipline. Whether dressage, show jumping, or eventing — we adapt to you.</p>
+          </article>
         </div>
       </div>
     </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="how-header">
+          <p class="section-label reveal">How It Works</p>
+          <h2 class="section-title reveal reveal-d1" id="how-title">Simple as a morning ride</h2>
+          <p class="section-desc reveal reveal-d2">Three steps to transform your equestrian training.</p>
+        </div>
+        <div class="steps-row">
+          <div class="step reveal">
+            <div class="step-circle">1</div>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <h3>Create your profile</h3>
+            <p>Enter your horse's breed, age, level, and physical characteristics for a tailored experience.</p>
+          </div>
+          <div class="step reveal reveal-d1">
+            <div class="step-circle">2</div>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <h3>Get your program</h3>
+            <p>Receive a personalized training plan with detailed instructions and precision metrics.</p>
+          </div>
+          <div class="step reveal reveal-d2">
+            <div class="step-circle">3</div>
+            <h3>Track &amp; improve</h3>
+            <p>Monitor progress, adjust routines, and watch measurable improvement day after day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="testimonial" id="testimonial" aria-label="Testimonial">
+      <div class="container">
+        <div class="testimonial-inner reveal">
+          <img class="testimonial-photo" src="https://images.unsplash.com/photo-1596003903685-c4ee19f24e2d?w=400&q=80" alt="Rider with her horse" loading="lazy">
+          <div>
+            <blockquote>Since using the Precision Horse App, my horse has gained remarkable suppleness and balance. We placed first at our regional championship within three months.</blockquote>
+            <div class="testimonial-author">
+              <h4>Camille Laurent</h4>
+              <p>Dressage rider — Normandy, France</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="cta" aria-labelledby="cta-title">
+      <div class="cta-blob" aria-hidden="true"></div>
+      <div class="container">
+        <div class="cta-content">
+          <p class="section-label reveal">Ready to start?</p>
+          <h2 class="section-title reveal reveal-d1" id="cta-title">Give your horse<br>the training it deserves</h2>
+          <p class="section-desc reveal reveal-d2">Join thousands of riders transforming their equestrian performance with data-driven precision.</p>
+          <div class="reveal reveal-d3">
+            <a href="#" class="btn btn-primary">Start Your Journey</a>
+          </div>
+          <p class="reveal reveal-d3" style="margin-top:16px; font-size:0.85rem; color:var(--muted);">Free 14-day trial · No credit card required</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer" role="contentinfo">
-    <div class="footer-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Contact</a>
+    <div class="container">
+      <a href="#" class="footer-logo" aria-label="Equestrian Performance Group">Equestrian<span>.</span>Performance</a>
+      <ul class="footer-links">
+        <li><a href="#">Programs</a></li>
+        <li><a href="#">Coaching</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2024 Equestrian Performance Group. All rights reserved.</p>
     </div>
-    <span>&copy; 2024 Equestrian Performance Group</span>
   </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 
 </body>
 </html>
