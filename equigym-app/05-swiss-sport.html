@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EquiGym.App — Ensemble, on progresse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --off-white: #F0F0FA;
+      --black: #1A1A1A;
+      --black-soft: #2E2E3A;
+      --blue: #3B3BEB;
+      --blue-hover: #2D2DC0;
+      --blue-light: rgba(59, 59, 235, 0.08);
+      --muted: #6B6B7B;
+      --muted-light: #9A9AAA;
+      --border: #E4E4EE;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --max-width: 1180px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-body); color: var(--black); background: var(--white); line-height: 1.7; overflow-x: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+
+    .container { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: 24px; }
+    .label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-style: italic; font-weight: 400; line-height: 1.15; margin-bottom: 16px; }
+    .desc { font-size: 1rem; color: var(--muted); max-width: 460px; line-height: 1.75; }
+
+    .skip-link { position: fixed; top: -100%; left: 16px; z-index: 200; background: var(--blue); color: #fff; padding: 12px 24px; border-radius: 8px; font-weight: 600; transition: top 0.2s; }
+    .skip-link:focus { top: 16px; }
+
+    /* ── BUTTONS ── */
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; transition: all 0.3s var(--ease); text-decoration: none; border-radius: 999px; }
+    .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .btn-blue { background: var(--blue); color: #fff; padding: 14px 30px; }
+    .btn-blue:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-dark { background: var(--black); color: #fff; padding: 14px 30px; border: 1.5px solid var(--black); }
+    .btn-dark:hover { background: var(--black-soft); }
+    .btn-outline { background: transparent; color: var(--black); padding: 12px 26px; border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--black); }
+
+    /* ── NAV ── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+    .nav-logo span { color: var(--blue); }
+    .nav-center { display: flex; gap: 28px; list-style: none; }
+    .nav-center a { font-size: 0.85rem; font-weight: 500; color: var(--muted); transition: color 0.3s; }
+    .nav-center a:hover { color: var(--black); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-right .btn { padding: 10px 22px; font-size: 0.82rem; }
+    @media (max-width: 768px) { .nav-center { display: none; } }
+
+    /* ── HERO ── */
+    .hero { padding-top: 100px; position: relative; overflow: hidden; }
+    .hero-bg { width: 100%; height: 520px; object-fit: cover; border-radius: 0; }
+    .hero-overlay { position: absolute; top: 100px; left: 0; right: 0; bottom: 0; background: linear-gradient(to right, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.7) 45%, transparent 70%); display: flex; align-items: center; }
+    .hero-content { padding-left: 5%; max-width: 520px; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 4rem); font-style: italic; font-weight: 400; line-height: 1.08; margin-bottom: 16px; }
+    .hero-sub { font-size: 1rem; color: var(--muted); margin-bottom: 28px; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-lines { position: absolute; top: 100px; right: 0; width: 40%; height: 100%; pointer-events: none; z-index: 0; }
+    .hero-lines line { stroke: var(--border); stroke-width: 0.5; opacity: 0.5; }
+
+    /* ── TWO COL SECTIONS ── */
+    .two-col { padding: 100px 0; }
+    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .two-col--reverse .two-col-grid { direction: rtl; }
+    .two-col--reverse .two-col-grid > * { direction: ltr; }
+    @media (max-width: 900px) { .two-col-grid { grid-template-columns: 1fr; gap: 40px; } .two-col--reverse .two-col-grid { direction: ltr; } }
+
+    /* App mockup card */
+    .app-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 32px; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+    .app-stat { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .app-stat:last-child { border-bottom: none; }
+    .app-stat-label { font-size: 0.85rem; color: var(--muted); }
+    .app-stat-value { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; }
+    .app-stat-unit { font-size: 0.75rem; color: var(--muted-light); font-weight: 500; margin-left: 4px; }
+    .app-mini-bar { height: 6px; border-radius: 3px; background: var(--off-white); margin-top: 8px; }
+    .app-mini-bar-fill { height: 100%; border-radius: 3px; background: var(--blue); }
+
+    /* Coach card */
+    .coach-card { background: var(--blue); color: #fff; border-radius: 16px; padding: 28px; margin-top: 20px; }
+    .coach-card .label { color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+    .coach-card blockquote { font-size: 0.95rem; font-style: italic; line-height: 1.6; margin-bottom: 16px; opacity: 0.95; }
+    .coach-meta { display: flex; align-items: center; justify-content: space-between; }
+    .coach-info { font-size: 0.82rem; }
+    .coach-info strong { display: block; font-weight: 600; }
+    .coach-info span { opacity: 0.7; font-size: 0.75rem; }
+    .coach-play { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; color: #fff; font-size: 1rem; transition: background 0.3s; }
+    .coach-play:hover { background: rgba(255,255,255,0.25); }
+
+    /* Programme card */
+    .prog-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+    .prog-header { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+    .prog-dates { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
+    .prog-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .prog-item:last-of-type { border-bottom: none; }
+    .prog-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+    .prog-item-right { margin-left: auto; font-weight: 600; color: var(--black); font-size: 0.82rem; }
+    .prog-img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-top: 16px; }
+
+    /* ── EVENTS SECTION ── */
+    .events { padding: 100px 0; background: var(--off-white); text-align: center; }
+    .events-header { margin-bottom: 48px; }
+    .events-header .title { margin-bottom: 10px; }
+    .events-header .desc { margin-inline: auto; margin-bottom: 24px; }
+    .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .event-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 32px 24px; text-align: center; transition: all 0.3s var(--ease); }
+    .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.06); }
+    .event-badge { width: 64px; height: 64px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-family: var(--font-display); font-size: 1.4rem; color: var(--blue); font-weight: 700; }
+    .event-card h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 6px; }
+    .event-date { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    @media (max-width: 900px) { .events-grid { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; } }
+
+    /* ── COMMUNITY / TESTIMONIAL ── */
+    .community { padding: 100px 0; }
+    .community-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 48px; align-items: center; }
+    .community-photo { width: 240px; height: 300px; object-fit: cover; border-radius: 20px; box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+    .community-quote .label { color: var(--blue); }
+    .community-quote blockquote { font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.4rem); font-style: italic; line-height: 1.55; margin-bottom: 20px; }
+    .community-quote-author { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    @media (max-width: 900px) {
+      .community-grid { grid-template-columns: 1fr; text-align: center; }
+      .community-photo { margin-inline: auto; }
+    }
+
+    /* ── FOOTER ── */
+    .footer { padding: 48px 0 28px; background: var(--white); border-top: 1px solid var(--border); }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 28px; }
+    .footer-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+    .footer-logo span { color: var(--blue); }
+    .footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.85rem; color: var(--muted); font-weight: 500; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--black); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--muted-light); }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Navigation principale">
+    <div class="container">
+      <a href="#" class="nav-logo" aria-label="EquiGym.App">EquiGym<span>.</span>App</a>
+      <ul class="nav-center">
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#events">Concours</a></li>
+        <li><a href="#community">Communauté</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="#" class="btn btn-outline" style="font-size:0.82rem;">Connexion</a>
+        <a href="#" class="btn btn-blue" style="font-size:0.82rem;">Télécharger l'app</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Introduction">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=1920&q=80" alt="Chevaux galopant ensemble dans la lumière dorée" loading="eager" fetchpriority="high">
+      <svg class="hero-lines" viewBox="0 0 500 520" aria-hidden="true">
+        <line x1="50" y1="0" x2="450" y2="520"/><line x1="100" y1="0" x2="500" y2="520"/><line x1="150" y1="0" x2="550" y2="520"/><line x1="0" y1="100" x2="400" y2="520"/>
+      </svg>
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <h1 class="reveal">Ensemble, on progresse.</h1>
+          <p class="hero-sub reveal reveal-d1">Rejoignez la communauté EquiGym et libérez le potentiel athlétique de votre cheval grâce à l'IA.</p>
+          <div class="hero-actions reveal reveal-d2">
+            <a href="#" class="btn btn-dark">Commencer gratuitement</a>
+            <a href="#programme" class="btn btn-outline">Découvrir</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Votre programme -->
+    <section class="two-col" id="programme">
+      <div class="container">
+        <div class="two-col-grid">
+          <div class="reveal">
+            <div class="app-card">
+              <div class="app-stat">
+                <span class="app-stat-label">Exercices complétés</span>
+                <span><span class="app-stat-value">47</span><span class="app-stat-unit">séances</span></span>
+              </div>
+              <div class="app-stat">
+                <span class="app-stat-label">Score santé</span>
+                <span><span class="app-stat-value">8.6</span><span class="app-stat-unit">/ 10</span></span>
+              </div>
+              <div class="app-stat">
+                <span class="app-stat-label">Souplesse</span>
+                <span><span class="app-stat-value">+24%</span></span>
+              </div>
+              <div class="app-mini-bar"><div class="app-mini-bar-fill" style="width: 78%;"></div></div>
+            </div>
+          </div>
+          <div class="reveal reveal-d1">
+            <h2 class="title">Votre programme, votre rythme.</h2>
+            <p class="desc">Que vous débutiez ou que votre cheval soit un athlète confirmé, EquiGym s'adapte. Renseignez le profil, et l'IA fait le reste.</p>
+            <br>
+            <a href="#" class="btn btn-dark">Commencer</a>
+            <div class="coach-card" style="margin-top: 24px;">
+              <p class="label">Coach équestre</p>
+              <blockquote>« La gymnastique, c'est la base de tout. Un cheval souple est un cheval heureux et performant. »</blockquote>
+              <div class="coach-meta">
+                <div class="coach-info">
+                  <strong>Exercice guidé</strong>
+                  <span>Assouplissement · 20 min · Tous niveaux</span>
+                </div>
+                <button class="coach-play" aria-label="Lire la vidéo">&#9654;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Entraînement adapté -->
+    <section class="two-col two-col--reverse" style="background: var(--off-white);">
+      <div class="container">
+        <div class="two-col-grid">
+          <div class="reveal">
+            <h2 class="title">Un entraînement adapté à chaque cheval.</h2>
+            <p class="desc">Plans flexibles, exercices guidés et analyses avancées. Dites-nous vos objectifs et votre emploi du temps, on s'occupe du reste.</p>
+            <br>
+            <a href="#" class="btn btn-dark">Démarrer l'entraînement</a>
+            <div class="coach-card" style="margin-top: 24px;">
+              <p class="label">Coach Marie</p>
+              <blockquote>« Chaque séance compte. La régularité est la clé de la progression en gymnastique équestre. »</blockquote>
+              <div class="coach-meta">
+                <div class="coach-info">
+                  <strong>Programme transitions</strong>
+                  <span>Impulsion · 30 min · Intermédiaire</span>
+                </div>
+                <button class="coach-play" aria-label="Lire la vidéo">&#9654;</button>
+              </div>
+            </div>
+          </div>
+          <div class="reveal reveal-d1">
+            <div class="prog-card">
+              <div class="prog-header">Programme gymnastique</div>
+              <div class="prog-dates">14 mars — 10 avril 2026</div>
+              <div class="prog-item"><span class="prog-dot"></span> Assouplissement latéral <span class="prog-item-right">Lun</span></div>
+              <div class="prog-item"><span class="prog-dot"></span> Transitions & équilibre <span class="prog-item-right">Mer</span></div>
+              <div class="prog-item"><span class="prog-dot"></span> Impulsion & rebond <span class="prog-item-right">Ven</span></div>
+              <div class="prog-item"><span class="prog-dot" style="background:#7C9A6E;"></span> Récupération active <span class="prog-item-right">Dim</span></div>
+              <img class="prog-img" src="https://images.unsplash.com/photo-1596003903685-c4ee19f24e2d?w=600&q=80" alt="Cavalière en séance d'entraînement" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="events" id="events" aria-labelledby="events-title">
+      <div class="container">
+        <div class="events-header">
+          <h2 class="title reveal" id="events-title">Trouvez votre prochain concours.</h2>
+          <p class="desc reveal reveal-d1">Préparez-vous avec EquiGym et brillez en compétition avec les autres membres de la communauté.</p>
+          <br>
+          <a href="#" class="btn btn-outline reveal reveal-d2">Voir les concours</a>
+        </div>
+        <div class="events-grid">
+          <div class="event-card reveal">
+            <div class="event-badge">D</div>
+            <h3>Concours de Dressage</h3>
+            <p class="event-date">&#128197; 15 — 17 mai 2026 · Deauville</p>
+            <a href="#" class="btn btn-outline">Voir l'événement</a>
+          </div>
+          <div class="event-card reveal reveal-d1">
+            <div class="event-badge">S</div>
+            <h3>Grand Prix de Saut</h3>
+            <p class="event-date">&#128197; 7 — 9 juin 2026 · Fontainebleau</p>
+            <a href="#" class="btn btn-outline">Voir l'événement</a>
+          </div>
+          <div class="event-card reveal reveal-d2">
+            <div class="event-badge">C</div>
+            <h3>Championnat Régional</h3>
+            <p class="event-date">&#128197; 20 — 22 sept. 2026 · Lyon</p>
+            <a href="#" class="btn btn-outline">Voir l'événement</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="community" id="community" aria-label="Communauté et témoignage">
+      <div class="container">
+        <div class="community-grid">
+          <div class="reveal">
+            <h2 class="title">Plus forts ensemble.</h2>
+            <p class="desc">Rejoignez une communauté de cavaliers passionnés qui partagent conseils, progrès et objectifs.</p>
+            <br>
+            <a href="#" class="btn btn-dark">Rejoindre la communauté</a>
+          </div>
+          <div class="reveal reveal-d1">
+            <img class="community-photo" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Cavalière complice avec son cheval" loading="lazy">
+          </div>
+          <div class="community-quote reveal reveal-d2">
+            <p class="label">Témoignage</p>
+            <blockquote>« Mon parcours n'a pas besoin d'être parfait. J'essaie de me concentrer sur chaque progrès, aussi petit soit-il. »</blockquote>
+            <p class="community-quote-author"><strong>Camille Laurent</strong><br>Cavalière de dressage depuis 2018</p>
+            <a href="#" class="btn btn-outline">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#" class="footer-logo" aria-label="EquiGym.App">EquiGym<span>.</span>App</a>
+        <ul class="footer-links">
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Parcours</a></li>
+          <li><a href="#">Presse</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Partenaires</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 EquiGym.App. Tous droits réservés.</span>
+        <span>Politique de confidentialité · Conditions · Mentions légales</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
