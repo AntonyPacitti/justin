@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 740" width="375" height="740">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF5EB"/>
+      <stop offset="100%" stop-color="#FFF0E0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="375" height="740" rx="20" fill="url(#bg)"/>
+
+  <!-- Back arrow -->
+  <path d="M30 40 L20 50 L30 60" fill="none" stroke="#3A2A1E" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Title -->
+  <text x="50" y="42" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#3A2A1E">Rectitude a l'abord : cercle et</text>
+  <text x="50" y="60" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#3A2A1E">barres au sol, depart B</text>
+
+  <!-- Arena -->
+  <rect x="80" y="90" width="215" height="420" rx="12" fill="#F5E6C8" stroke="#E0C9A0" stroke-width="1.5"/>
+
+  <!-- Dashed center lines -->
+  <line x1="187" y1="90" x2="187" y2="510" stroke="#D4B896" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="80" y1="310" x2="295" y2="310" stroke="#D4B896" stroke-width="1" stroke-dasharray="6 4"/>
+
+  <!-- Arena letters -->
+  <text x="187" y="80" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B6B56">C</text>
+  <text x="65" y="180" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B6B56">H</text>
+  <text x="310" y="180" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B6B56">M</text>
+  <text x="65" y="315" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B6B56">E</text>
+  <text x="310" y="315" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B6B56">B</text>
+  <text x="65" y="440" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B6B56">K</text>
+  <text x="310" y="440" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B6B56">F</text>
+  <text x="187" y="535" text-anchor="middle" font-family="Arial" font-size="14" fill="#8B6B56">A</text>
+
+  <!-- Upper circle (dashed) -->
+  <circle cx="187" cy="230" r="55" fill="none" stroke="#D4845A" stroke-width="2" stroke-dasharray="8 5"/>
+
+  <!-- Lower circle (dashed) -->
+  <circle cx="187" cy="430" r="55" fill="none" stroke="#D4845A" stroke-width="2" stroke-dasharray="8 5"/>
+
+  <!-- Dashed path from B to lower circle -->
+  <path d="M280 310 C260 310, 242 370, 242 430 C242 470, 220 490, 187 490 C154 490, 132 470, 132 430 C132 390, 154 370, 170 410" fill="none" stroke="#D4845A" stroke-width="2" stroke-dasharray="8 5"/>
+
+  <!-- Bars (ground poles) -->
+  <rect x="175" y="370" width="4" height="28" rx="2" fill="#5C3D2E"/>
+  <rect x="185" y="370" width="4" height="28" rx="2" fill="#5C3D2E"/>
+  <rect x="195" y="370" width="4" height="28" rx="2" fill="#5C3D2E"/>
+
+  <!-- Numbered waypoints -->
+  <circle cx="175" cy="230" r="12" fill="#D4845A" opacity="0.8"/>
+  <text x="175" y="234" text-anchor="middle" font-family="Arial" font-size="11" font-weight="600" fill="white">2</text>
+
+  <circle cx="280" cy="310" r="12" fill="#D4845A"/>
+  <text x="280" y="314" text-anchor="middle" font-family="Arial" font-size="11" font-weight="600" fill="white">1</text>
+
+  <circle cx="230" cy="490" r="12" fill="#D4845A" opacity="0.8"/>
+  <text x="230" y="494" text-anchor="middle" font-family="Arial" font-size="11" font-weight="600" fill="white">3</text>
+
+  <circle cx="132" cy="470" r="12" fill="#D4845A" opacity="0.8"/>
+  <text x="132" y="474" text-anchor="middle" font-family="Arial" font-size="11" font-weight="600" fill="white">4</text>
+
+  <circle cx="245" cy="460" r="12" fill="#D4845A" opacity="0.8"/>
+  <text x="245" y="464" text-anchor="middle" font-family="Arial" font-size="11" font-weight="600" fill="white">5</text>
+
+  <!-- Play button -->
+  <circle cx="187" cy="580" r="28" fill="#D4845A"/>
+  <polygon points="180,568 200,580 180,592" fill="white"/>
+
+  <!-- Gait buttons -->
+  <rect x="85" y="625" width="55" height="32" rx="16" fill="none" stroke="#D4B896" stroke-width="1.5"/>
+  <text x="112" y="645" text-anchor="middle" font-family="Arial" font-size="12" fill="#8B6B56">Arrêt</text>
+
+  <rect x="148" y="625" width="42" height="32" rx="16" fill="none" stroke="#D4B896" stroke-width="1.5"/>
+  <text x="169" y="645" text-anchor="middle" font-family="Arial" font-size="12" fill="#8B6B56">Pas</text>
+
+  <rect x="198" y="625" width="48" height="32" rx="16" fill="#D4845A"/>
+  <text x="222" y="645" text-anchor="middle" font-family="Arial" font-size="12" font-weight="600" fill="white">Trot</text>
+
+  <rect x="254" y="625" width="55" height="32" rx="16" fill="none" stroke="#D4B896" stroke-width="1.5"/>
+  <text x="282" y="645" text-anchor="middle" font-family="Arial" font-size="12" fill="#8B6B56">Galop</text>
+</svg>
